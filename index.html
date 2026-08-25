@@ -1,0 +1,1173 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LIFORA</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            background: #050505;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+        }
+
+        body {
+
+            position: relative;
+
+        }
+
+
+        /* =================================================
+           LOADING SCREEN
+        ================================================= */
+
+        #loadingScreen {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 99999;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            background:
+
+                radial-gradient(
+                    circle at center,
+                    #123c4a 0%,
+                    #06151c 45%,
+                    #020507 100%
+                );
+
+            color: white;
+
+            transition:
+                opacity .6s ease;
+
+        }
+
+
+        #loadingLogo {
+
+            font-size: 64px;
+
+            margin-bottom: 15px;
+
+            filter:
+                drop-shadow(
+                    0 0 20px
+                    rgba(0,220,255,.5)
+                );
+
+        }
+
+
+        #loadingTitle {
+
+            font-size: 38px;
+
+            letter-spacing: 8px;
+
+            color: #00eaff;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        #loadingText {
+
+            color: #a9dce8;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .loadingBar {
+
+            width: 300px;
+
+            height: 5px;
+
+            background:
+                rgba(255,255,255,.12);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+        }
+
+
+        #loadingProgress {
+
+            width: 0%;
+
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00a9d6,
+                    #00eaff
+                );
+
+            transition:
+                width .3s ease;
+
+        }
+
+
+        /* =================================================
+           GAME UI
+        ================================================= */
+
+        #gameUI {
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: 1000;
+
+        }
+
+
+        /* TOP LEFT */
+
+        #brand {
+
+            position: absolute;
+
+            top: 20px;
+
+            left: 20px;
+
+            color: white;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            text-shadow:
+                0 2px 8px black;
+
+        }
+
+
+        #brand span {
+
+            color: #00eaff;
+
+        }
+
+
+        /* PLAYER HUD */
+
+        #playerHUD {
+
+            position: absolute;
+
+            left: 20px;
+
+            bottom: 25px;
+
+            width: 230px;
+
+            padding: 15px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(0,0,0,.58);
+
+            backdrop-filter:
+                blur(8px);
+
+            color: white;
+
+        }
+
+
+        .hudRow {
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .hudLabel {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 5px;
+
+            font-size: 12px;
+
+            color: #c9e9ef;
+
+        }
+
+
+        .hudBar {
+
+            height: 7px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,.12);
+
+            overflow: hidden;
+
+        }
+
+
+        .hudFill {
+
+            height: 100%;
+
+            width: 100%;
+
+            border-radius: 20px;
+
+        }
+
+
+        #healthFill {
+
+            background: #ff3d3d;
+
+        }
+
+
+        #energyFill {
+
+            background: #00d9ff;
+
+        }
+
+
+        /* VEHICLE HUD */
+
+        #vehicleHUD {
+
+            display: none;
+
+            position: absolute;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            min-width: 220px;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(0,0,0,.62);
+
+            backdrop-filter:
+                blur(10px);
+
+            color: white;
+
+            text-align: right;
+
+        }
+
+
+        #vehicleName {
+
+            color: #00eaff;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        #speed {
+
+            font-size: 38px;
+
+            font-weight: bold;
+
+        }
+
+
+        #speedUnit {
+
+            color: #9dcbd4;
+
+            font-size: 12px;
+
+        }
+
+
+        #fuelText {
+
+            margin-top: 8px;
+
+            font-size: 12px;
+
+            color: #b9dbe2;
+
+        }
+
+
+        /* =================================================
+           CONTROLS
+        ================================================= */
+
+        #controls {
+
+            position: absolute;
+
+            right: 25px;
+
+            top: 25px;
+
+            padding: 12px 15px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(0,0,0,.5);
+
+            color: #d7f5fa;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+        }
+
+
+        #controls b {
+
+            color: #00eaff;
+
+        }
+
+
+        /* =================================================
+           NOTIFICATION
+        ================================================= */
+
+        #notification {
+
+            position: absolute;
+
+            top: 25px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            padding: 12px 20px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(0,0,0,.75);
+
+            color: white;
+
+            opacity: 0;
+
+            transition:
+                opacity .25s ease;
+
+        }
+
+
+        #notification.show {
+
+            opacity: 1;
+
+        }
+
+
+        /* =================================================
+           CROSSHAIR
+        ================================================= */
+
+        #crosshair {
+
+            position: absolute;
+
+            left: 50%;
+
+            top: 50%;
+
+            width: 8px;
+
+            height: 8px;
+
+            transform:
+                translate(
+                    -50%,
+                    -50%
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,.8);
+
+            border-radius: 50%;
+
+            opacity: .65;
+
+        }
+
+
+        /* =================================================
+           MOBILE
+        ================================================= */
+
+        #mobileControls {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 3000;
+
+            pointer-events: none;
+
+        }
+
+
+        .mobileButton {
+
+            pointer-events: auto;
+
+            position: absolute;
+
+            width: 60px;
+
+            height: 60px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(255,255,255,.25);
+
+            background:
+                rgba(0,0,0,.5);
+
+            color: white;
+
+            font-size: 20px;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+
+        }
+
+
+        #mobileUp {
+
+            left: 85px;
+
+            bottom: 140px;
+
+        }
+
+
+        #mobileDown {
+
+            left: 85px;
+
+            bottom: 25px;
+
+        }
+
+
+        #mobileLeft {
+
+            left: 20px;
+
+            bottom: 82px;
+
+        }
+
+
+        #mobileRight {
+
+            left: 150px;
+
+            bottom: 82px;
+
+        }
+
+
+        #mobileAction {
+
+            right: 35px;
+
+            bottom: 70px;
+
+            width: 75px;
+
+            height: 75px;
+
+            background:
+                rgba(0,180,220,.45);
+
+        }
+
+
+        /* =================================================
+           PAUSE
+        ================================================= */
+
+        #pauseScreen {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 5000;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(0,0,0,.65);
+
+            backdrop-filter:
+                blur(8px);
+
+            color: white;
+
+        }
+
+
+        #pauseBox {
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            background:
+                rgba(10,25,35,.9);
+
+            border:
+                1px solid
+                rgba(0,234,255,.3);
+
+        }
+
+
+        #pauseBox h1 {
+
+            color: #00eaff;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        @media (
+            max-width: 700px
+        ) {
+
+            #controls {
+
+                display: none;
+
+            }
+
+            #mobileControls {
+
+                display: block;
+
+            }
+
+            #playerHUD {
+
+                width: 180px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOADING
+===================================================== -->
+
+<div id="loadingScreen">
+
+    <div id="loadingLogo">
+        🌊
+    </div>
+
+    <div id="loadingTitle">
+        LIFORA
+    </div>
+
+    <div id="loadingText">
+        Loading open world...
+    </div>
+
+    <div class="loadingBar">
+
+        <div
+            id="loadingProgress">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GAME UI
+===================================================== -->
+
+<div id="gameUI">
+
+    <div id="brand">
+        🌊 <span>LIFORA</span>
+    </div>
+
+
+    <div id="crosshair"></div>
+
+
+    <div id="controls">
+
+        <b>W A S D</b>
+        Move / Drive
+        <br>
+
+        <b>E</b>
+        Enter / Exit
+        <br>
+
+        <b>ESC</b>
+        Pause
+
+    </div>
+
+
+    <!-- PLAYER -->
+
+    <div id="playerHUD">
+
+        <div class="hudRow">
+
+            <div class="hudLabel">
+
+                <span>
+                    HEALTH
+                </span>
+
+                <span id="healthValue">
+                    100
+                </span>
+
+            </div>
+
+            <div class="hudBar">
+
+                <div
+                    id="healthFill"
+                    class="hudFill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hudRow">
+
+            <div class="hudLabel">
+
+                <span>
+                    ENERGY
+                </span>
+
+                <span id="energyValue">
+                    100
+                </span>
+
+            </div>
+
+            <div class="hudBar">
+
+                <div
+                    id="energyFill"
+                    class="hudFill">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- VEHICLE -->
+
+    <div id="vehicleHUD">
+
+        <div id="vehicleName">
+            Vehicle
+        </div>
+
+        <div>
+
+            <span id="speed">
+                0
+            </span>
+
+            <span id="speedUnit">
+                KM/H
+            </span>
+
+        </div>
+
+        <div id="fuelText">
+
+            Fuel:
+            <span id="fuel">
+                100
+            </span>%
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATION -->
+
+    <div id="notification">
+        Welcome to LIFORA
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MOBILE CONTROLS
+===================================================== -->
+
+<div id="mobileControls">
+
+    <button
+        id="mobileUp"
+        class="mobileButton">
+        ▲
+    </button>
+
+    <button
+        id="mobileDown"
+        class="mobileButton">
+        ▼
+    </button>
+
+    <button
+        id="mobileLeft"
+        class="mobileButton">
+        ◀
+    </button>
+
+    <button
+        id="mobileRight"
+        class="mobileButton">
+        ▶
+    </button>
+
+    <button
+        id="mobileAction"
+        class="mobileButton">
+        E
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     PAUSE SCREEN
+===================================================== -->
+
+<div id="pauseScreen">
+
+    <div id="pauseBox">
+
+        <h1>
+            LIFORA
+        </h1>
+
+        <p>
+            GAME PAUSED
+        </p>
+
+        <br>
+
+        <small>
+            Press ESC to continue
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     THREE.JS
+===================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js">
+</script>
+
+
+<!-- =====================================================
+     GAME START
+===================================================== -->
+
+<script>
+
+    const progress =
+        document.getElementById(
+            "loadingProgress"
+        );
+
+    let loadingValue = 0;
+
+
+    const loadingTimer =
+        setInterval(() => {
+
+            loadingValue +=
+                Math.random() * 12;
+
+            if (
+                loadingValue >= 90
+            ) {
+
+                loadingValue = 90;
+
+                clearInterval(
+                    loadingTimer
+                );
+
+            }
+
+
+            progress.style.width =
+                loadingValue + "%";
+
+        }, 180);
+
+
+    window.addEventListener(
+        "load",
+        () => {
+
+            progress.style.width =
+                "100%";
+
+
+            setTimeout(() => {
+
+                const loading =
+                    document.getElementById(
+                        "loadingScreen"
+                    );
+
+
+                loading.style.opacity =
+                    "0";
+
+
+                setTimeout(() => {
+
+                    loading.style.display =
+                        "none";
+
+                }, 600);
+
+            }, 500);
+
+        }
+    );
+
+
+    /* =================================================
+       NOTIFICATION
+    ================================================= */
+
+    window.showLiforaNotification =
+        function(message) {
+
+            const element =
+                document.getElementById(
+                    "notification"
+                );
+
+
+            element.innerText =
+                message;
+
+
+            element.classList.add(
+                "show"
+            );
+
+
+            setTimeout(() => {
+
+                element.classList.remove(
+                    "show"
+                );
+
+            }, 2500);
+
+        };
+
+
+    /* =================================================
+       MOBILE CONTROLS
+    ================================================= */
+
+    function bindMobileButton(
+        id,
+        key
+    ) {
+
+        const button =
+            document.getElementById(id);
+
+
+        button.addEventListener(
+            "touchstart",
+            event => {
+
+                event.preventDefault();
+
+
+                if (
+                    window.LIFORA
+                ) {
+
+                    window.LIFORA.keys[
+                        key
+                    ] = true;
+
+                }
+
+            }
+        );
+
+
+        button.addEventListener(
+            "touchend",
+            event => {
+
+                event.preventDefault();
+
+
+                if (
+                    window.LIFORA
+                ) {
+
+                    window.LIFORA.keys[
+                        key
+                    ] = false;
+
+                }
+
+            }
+        );
+
+    }
+
+
+    bindMobileButton(
+        "mobileUp",
+        "KeyW"
+    );
+
+
+    bindMobileButton(
+        "mobileDown",
+        "KeyS"
+    );
+
+
+    bindMobileButton(
+        "mobileLeft",
+        "KeyA"
+    );
+
+
+    bindMobileButton(
+        "mobileRight",
+        "KeyD"
+    );
+
+
+    document
+        .getElementById(
+            "mobileAction"
+        )
+        .addEventListener(
+            "touchstart",
+            event => {
+
+                event.preventDefault();
+
+
+                if (
+                    window.LIFORA
+                ) {
+
+                    window.LIFORA.keys[
+                        "KeyE"
+                    ] = true;
+
+
+                    setTimeout(() => {
+
+                        window.LIFORA.keys[
+                            "KeyE"
+                        ] = false;
+
+                    }, 100);
+
+                }
+
+            }
+        );
+
+
+    /* =================================================
+       PAUSE UI
+    ================================================= */
+
+    document.addEventListener(
+        "keydown",
+        event => {
+
+            if (
+                event.code !==
+                "Escape"
+            ) {
+
+                return;
+
+            }
+
+
+            const pause =
+                document.getElementById(
+                    "pauseScreen"
+                );
+
+
+            if (
+                window.LIFORA &&
+                window.LIFORA.paused
+            ) {
+
+                pause.style.display =
+                    "flex";
+
+            } else {
+
+                pause.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+</script>
+
+
+<!-- =====================================================
+     LIFORA GAME MODULE
+===================================================== -->
+
+<script
+    type="module"
+    src="./game.js">
+</script>
+
+
+</body>
+
+</html>
+```

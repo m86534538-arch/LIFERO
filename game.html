@@ -1,0 +1,1244 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LIFORA — World</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     GAME HUD
+===================================================== -->
+
+<header id="gameHUD">
+
+
+    <div class="game-logo">
+        LIFORA
+    </div>
+
+
+    <div class="hud-stat">
+        👤
+        <span id="playerName">
+            Player
+        </span>
+    </div>
+
+
+    <div class="hud-stat">
+        🎂 Age:
+        <strong id="playerAge">
+            18
+        </strong>
+    </div>
+
+
+    <div class="hud-stat">
+        💰 ₹
+        <strong id="playerMoney">
+            100,000
+        </strong>
+    </div>
+
+
+    <div class="hud-stat">
+        💼
+        <span id="playerJob">
+            Unemployed
+        </span>
+    </div>
+
+
+    <div class="hud-stat">
+        📅
+        <span id="gameDate">
+            1 Jan 2026
+        </span>
+    </div>
+
+
+    <button
+        id="menuButton"
+        class="hud-button"
+    >
+        ☰
+    </button>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     WORLD CANVAS
+===================================================== -->
+
+<main id="gameContainer"></main>
+
+
+
+<!-- =====================================================
+     LEFT INFORMATION PANEL
+===================================================== -->
+
+<section
+    id="playerPanel"
+    class="game-panel left-panel"
+>
+
+
+    <div class="panel-title">
+        PLAYER
+    </div>
+
+
+    <div class="profile">
+
+        <div
+            id="characterAvatar"
+            class="avatar"
+        >
+            👤
+        </div>
+
+
+        <div>
+
+            <h3 id="profileName">
+                Player
+            </h3>
+
+            <p id="profileLocation">
+                Kochi, Kerala
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <span>
+            Health
+        </span>
+
+        <strong id="health">
+            100%
+        </strong>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <span>
+            Energy
+        </span>
+
+        <strong id="energy">
+            100%
+        </strong>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <span>
+            Education
+        </span>
+
+        <strong id="education">
+            School
+        </strong>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <span>
+            Vehicle
+        </span>
+
+        <strong id="currentVehicle">
+            None
+        </strong>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     INTERACTION PANEL
+===================================================== -->
+
+<section
+    id="interactionPanel"
+    class="game-panel interaction-panel hidden"
+>
+
+
+    <div class="panel-title">
+        INTERACTION
+    </div>
+
+
+    <div id="interactionTitle">
+        Nothing nearby
+    </div>
+
+
+    <p id="interactionDescription">
+        Explore the world.
+    </p>
+
+
+    <button
+        id="interactionButton"
+        class="action-button"
+    >
+        INTERACT
+    </button>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     RIGHT QUICK MENU
+===================================================== -->
+
+<section
+    id="quickMenu"
+    class="game-panel right-panel"
+>
+
+
+    <div class="panel-title">
+        LIFE
+    </div>
+
+
+    <button
+        class="quick-button"
+        id="mapButton"
+    >
+        🗺️ Map
+    </button>
+
+
+    <button
+        class="quick-button"
+        id="vehicleButton"
+    >
+        🚗 Vehicles
+    </button>
+
+
+    <button
+        class="quick-button"
+        id="jobButton"
+    >
+        💼 Jobs
+    </button>
+
+
+    <button
+        class="quick-button"
+        id="houseButton"
+    >
+        🏠 House
+    </button>
+
+
+    <button
+        class="quick-button"
+        id="phoneButton"
+    >
+        📱 Phone
+    </button>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTROLS
+===================================================== -->
+
+<section
+    id="controlsPanel"
+    class="controls-panel"
+>
+
+
+    <strong>
+        CONTROLS
+    </strong>
+
+
+    <div>
+        W A S D — Move
+    </div>
+
+
+    <div>
+        SHIFT — Run
+    </div>
+
+
+    <div>
+        E — Interact
+    </div>
+
+
+    <div>
+        M — Map
+    </div>
+
+
+    <div>
+        V — Vehicle
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     WORLD TIME
+===================================================== -->
+
+<div
+    id="worldClock"
+    class="world-clock"
+>
+
+    <span>
+        🕐
+    </span>
+
+    <strong id="clockTime">
+        08:00
+    </strong>
+
+    <small id="clockPeriod">
+        AM
+    </small>
+
+</div>
+
+
+
+<!-- =====================================================
+     NOTIFICATION
+===================================================== -->
+
+<div
+    id="gameNotification"
+    class="game-notification"
+>
+</div>
+
+
+
+<!-- =====================================================
+     PAUSE MENU
+===================================================== -->
+
+<section
+    id="pauseMenu"
+    class="overlay hidden"
+>
+
+
+    <div class="pause-card">
+
+
+        <div class="pause-logo">
+            LIFORA
+        </div>
+
+
+        <h2>
+            GAME PAUSED
+        </h2>
+
+
+        <button
+            id="resumeButton"
+            class="pause-button primary"
+        >
+            ▶ RESUME
+        </button>
+
+
+        <button
+            id="saveGameButton"
+            class="pause-button"
+        >
+            💾 SAVE GAME
+        </button>
+
+
+        <button
+            id="homeButton"
+            class="pause-button"
+        >
+            🏠 MAIN MENU
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAP WINDOW
+===================================================== -->
+
+<section
+    id="mapWindow"
+    class="overlay hidden"
+>
+
+
+    <div class="large-window">
+
+
+        <button
+            class="window-close"
+            data-close="mapWindow"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            🗺️ WORLD MAP
+        </h2>
+
+
+        <div class="map">
+
+            <div class="map-road road-one"></div>
+
+            <div class="map-road road-two"></div>
+
+            <div class="map-city city-one">
+                CITY
+            </div>
+
+            <div class="map-city city-two">
+                VILLAGE
+            </div>
+
+            <div class="map-city city-three">
+                INDUSTRIAL
+            </div>
+
+            <div class="map-city city-four">
+                UNIVERSITY
+            </div>
+
+            <div class="map-player">
+                📍
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     VEHICLE WINDOW
+===================================================== -->
+
+<section
+    id="vehicleWindow"
+    class="overlay hidden"
+>
+
+
+    <div class="large-window">
+
+
+        <button
+            class="window-close"
+            data-close="vehicleWindow"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            🚗 YOUR VEHICLES
+        </h2>
+
+
+        <div
+            id="vehicleList"
+            class="vehicle-list"
+        >
+
+
+            <div class="vehicle-card">
+
+                <div class="vehicle-icon">
+                    🚲
+                </div>
+
+                <div>
+
+                    <strong>
+                        Bicycle
+                    </strong>
+
+                    <p>
+                        Available
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card locked">
+
+                <div class="vehicle-icon">
+                    🚗
+                </div>
+
+                <div>
+
+                    <strong>
+                        Car
+                    </strong>
+
+                    <p>
+                        Buy from dealership
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card locked">
+
+                <div class="vehicle-icon">
+                    🚌
+                </div>
+
+                <div>
+
+                    <strong>
+                        Bus
+                    </strong>
+
+                    <p>
+                        Unlock later
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     JOB WINDOW
+===================================================== -->
+
+<section
+    id="jobWindow"
+    class="overlay hidden"
+>
+
+
+    <div class="large-window">
+
+
+        <button
+            class="window-close"
+            data-close="jobWindow"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            💼 JOB MARKET
+        </h2>
+
+
+        <div class="job-list">
+
+
+            <button
+                class="job-card"
+                data-job="Shop Worker"
+                data-salary="18000"
+            >
+
+                🛒
+
+                <span>
+                    Shop Worker
+                </span>
+
+                <strong>
+                    ₹18,000/month
+                </strong>
+
+            </button>
+
+
+            <button
+                class="job-card"
+                data-job="Office Worker"
+                data-salary="30000"
+            >
+
+                💻
+
+                <span>
+                    Office Worker
+                </span>
+
+                <strong>
+                    ₹30,000/month
+                </strong>
+
+            </button>
+
+
+            <button
+                class="job-card"
+                data-job="Driver"
+                data-salary="24000"
+            >
+
+                🚕
+
+
+                <span>
+                    Driver
+                </span>
+
+
+                <strong>
+                    ₹24,000/month
+                </strong>
+
+            </button>
+
+
+            <button
+                class="job-card"
+                data-job="Engineer"
+                data-salary="65000"
+            >
+
+                🧑‍💻
+
+
+                <span>
+                    Engineer
+                </span>
+
+
+                <strong>
+                    ₹65,000/month
+                </strong>
+
+            </button>
+
+
+            <button
+                class="job-card"
+                data-job="Doctor"
+                data-salary="120000"
+            >
+
+                🩺
+
+
+                <span>
+                    Doctor
+                </span>
+
+
+                <strong>
+                    ₹1,20,000/month
+                </strong>
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOUSE WINDOW
+===================================================== -->
+
+<section
+    id="houseWindow"
+    class="overlay hidden"
+>
+
+
+    <div class="large-window">
+
+
+        <button
+            class="window-close"
+            data-close="houseWindow"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            🏠 PROPERTY
+        </h2>
+
+
+        <div class="property-card">
+
+
+            <div class="property-image">
+                🏡
+            </div>
+
+
+            <h3>
+                Starter House
+            </h3>
+
+
+            <p>
+                A small home for your new life.
+            </p>
+
+
+            <strong>
+                ₹25,00,000
+            </strong>
+
+
+            <button
+                id="buyHouseButton"
+                class="action-button"
+            >
+                BUY HOUSE
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PHONE
+===================================================== -->
+
+<section
+    id="phoneWindow"
+    class="overlay hidden"
+>
+
+
+    <div class="phone">
+
+
+        <div class="phone-top">
+            LIFORA
+        </div>
+
+
+        <div class="phone-screen">
+
+
+            <button>
+                📞 Contacts
+            </button>
+
+
+            <button>
+                💬 Messages
+            </button>
+
+
+            <button>
+                🗺️ GPS
+            </button>
+
+
+            <button>
+                🚨 Emergency
+            </button>
+
+
+            <button>
+                🏦 Bank
+            </button>
+
+
+        </div>
+
+
+        <button
+            class="phone-close"
+            data-close="phoneWindow"
+        >
+            Close
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     THREE.JS GAME
+===================================================== -->
+
+<script
+    type="module"
+    src="game.js"
+></script>
+
+
+
+<!-- =====================================================
+     BASIC UI LOGIC
+===================================================== -->
+
+<script>
+
+const $ = id =>
+    document.getElementById(id);
+
+
+
+/* =====================================================
+   LOAD PLAYER
+===================================================== */
+
+let playerData =
+    JSON.parse(
+        localStorage.getItem(
+            "LIFORA_PLAYER"
+        )
+    );
+
+
+if (!playerData) {
+
+    playerData = {
+
+        name: "Player",
+
+        age: 18,
+
+        country: "india",
+
+        state: "kerala",
+
+        city: "kochi",
+
+        character: "male",
+
+        money: 100000,
+
+        job: "Unemployed",
+
+        day: 1,
+
+        year: 2026
+
+    };
+
+}
+
+
+
+/* =====================================================
+   HUD
+===================================================== */
+
+function updateHUD() {
+
+    $("playerName").textContent =
+        playerData.name;
+
+    $("profileName").textContent =
+        playerData.name;
+
+    $("playerAge").textContent =
+        playerData.age;
+
+    $("playerMoney").textContent =
+        Number(
+            playerData.money
+        ).toLocaleString("en-IN");
+
+    $("playerJob").textContent =
+        playerData.job;
+
+    $("profileLocation").textContent =
+        `${playerData.city},
+        ${playerData.state}`;
+
+    $("gameDate").textContent =
+        `Day ${playerData.day}
+        • ${playerData.year}`;
+
+}
+
+
+updateHUD();
+
+
+
+/* =====================================================
+   PAUSE
+===================================================== */
+
+$("menuButton").onclick =
+    () => {
+
+        $("pauseMenu")
+            .classList
+            .remove("hidden");
+
+    };
+
+
+$("resumeButton").onclick =
+    () => {
+
+        $("pauseMenu")
+            .classList
+            .add("hidden");
+
+    };
+
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+$("saveGameButton").onclick =
+    () => {
+
+        localStorage.setItem(
+            "LIFORA_PLAYER",
+            JSON.stringify(
+                playerData
+            )
+        );
+
+        showGameNotification(
+            "Game saved successfully"
+        );
+
+    };
+
+
+
+/* =====================================================
+   MAIN MENU
+===================================================== */
+
+$("homeButton").onclick =
+    () => {
+
+        localStorage.setItem(
+            "LIFORA_PLAYER",
+            JSON.stringify(
+                playerData
+            )
+        );
+
+        location.href =
+            "index.html";
+
+    };
+
+
+
+/* =====================================================
+   OPEN WINDOWS
+===================================================== */
+
+$("mapButton").onclick =
+    () => openWindow("mapWindow");
+
+
+$("vehicleButton").onclick =
+    () => openWindow("vehicleWindow");
+
+
+$("jobButton").onclick =
+    () => openWindow("jobWindow");
+
+
+$("houseButton").onclick =
+    () => openWindow("houseWindow");
+
+
+$("phoneButton").onclick =
+    () => openWindow("phoneWindow");
+
+
+
+function openWindow(id) {
+
+    $(id)
+        .classList
+        .remove("hidden");
+
+}
+
+
+
+/* =====================================================
+   CLOSE WINDOWS
+===================================================== */
+
+document
+    .querySelectorAll(
+        "[data-close]"
+    )
+    .forEach(
+        button => {
+
+            button.onclick =
+                () => {
+
+                    const id =
+                        button.dataset.close;
+
+                    $(id)
+                        .classList
+                        .add("hidden");
+
+                };
+
+        }
+    );
+
+
+
+/* =====================================================
+   JOBS
+===================================================== */
+
+document
+    .querySelectorAll(
+        ".job-card"
+    )
+    .forEach(
+        button => {
+
+            button.onclick =
+                () => {
+
+                    const job =
+                        button.dataset.job;
+
+                    const salary =
+                        Number(
+                            button.dataset.salary
+                        );
+
+
+                    playerData.job =
+                        job;
+
+                    playerData.salary =
+                        salary;
+
+
+                    localStorage.setItem(
+                        "LIFORA_PLAYER",
+                        JSON.stringify(
+                            playerData
+                        )
+                    );
+
+
+                    updateHUD();
+
+
+                    showGameNotification(
+                        `${job} selected`
+                    );
+
+                };
+
+        }
+    );
+
+
+
+/* =====================================================
+   HOUSE
+===================================================== */
+
+$("buyHouseButton").onclick =
+    () => {
+
+        const price =
+            2500000;
+
+
+        if (
+            playerData.money <
+            price
+        ) {
+
+            showGameNotification(
+                "Not enough money"
+            );
+
+            return;
+
+        }
+
+
+        playerData.money -=
+            price;
+
+
+        playerData.house =
+            "Starter House";
+
+
+        localStorage.setItem(
+            "LIFORA_PLAYER",
+            JSON.stringify(
+                playerData
+            )
+        );
+
+
+        updateHUD();
+
+
+        showGameNotification(
+            "House purchased"
+        );
+
+    };
+
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+let notificationTimer;
+
+
+function showGameNotification(
+    text
+) {
+
+    const notification =
+        $("gameNotification");
+
+
+    notification.textContent =
+        text;
+
+
+    notification.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        notificationTimer
+    );
+
+
+    notificationTimer =
+        setTimeout(
+            () => {
+
+                notification.classList
+                    .remove("show");
+
+            },
+            2500
+        );
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
+```
